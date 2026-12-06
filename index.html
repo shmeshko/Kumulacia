@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#8a1538">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Кумулация">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+
+<title>Кумулация чл. 23–25 НК</title>
+<style>
+/* VOICE: formal court register. IDEA: crimes as intervals (commission → final judgment); a съвкупност is a set pierced by one vertical line.
+   PICTURE: interval timeline coloured by group, total large. COLOUR/TYPE: white/ink, claret accent; system serif titles, system sans text (works offline).
+   LAYOUT: tabs Данни / Резултат / Обяснение; one column on phones. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#11151c);--panel:light-dark(#f4f5f7,#1a2029);--ink:light-dark(#14181f,#e8eaee);--mute:light-dark(#5b6472,#9aa3b1);--line:light-dark(#d9dde3,#2c3440);--acc:light-dark(#8a1538,#e0718f);--warn:light-dark(#8a5a00,#f0b84a)}
+@supports not (color:light-dark(#000,#fff)){:root{--bg:#fff;--panel:#f4f5f7;--ink:#14181f;--mute:#5b6472;--line:#d9dde3;--acc:#8a1538;--warn:#8a5a00}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:600;line-height:1.15;margin:0}
+h1{font-size:clamp(24px,4vw,34px)}h2{font-size:21px;margin:18px 0 10px}h3{font-size:17px;margin:14px 0 6px}
+.wrap{max-width:1100px;margin:0 auto;padding:calc(16px + env(safe-area-inset-top)) max(4vw,14px,env(safe-area-inset-right)) calc(60px + env(safe-area-inset-bottom)) max(4vw,14px,env(safe-area-inset-left))}
+header{border-bottom:3px solid var(--acc);padding-bottom:10px}
+.lede{color:var(--mute);margin:6px 0 0;font-size:15px}
+nav{display:flex;gap:4px;position:sticky;top:0;background:var(--bg);z-index:5;padding:8px 0;border-bottom:1px solid var(--line)}
+nav button{flex:1;border:0;border-bottom:3px solid transparent;border-radius:0}nav button[aria-selected=true]{border-color:var(--acc);color:var(--acc);font-weight:600}
+section[hidden]{display:none}
+.small{font-size:14px;color:var(--mute)}
+.big{font-family:Georgia,serif;font-size:clamp(26px,5vw,40px);line-height:1.1;margin:4px 0 6px}
+.fig{position:relative;min-height:220px;background:var(--panel);border-radius:6px;margin-top:12px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.grp{border-left:5px solid var(--c);padding:10px 14px;margin:10px 0;background:var(--panel);border-radius:0 6px 6px 0}
+.grp ul{margin:6px 0 0;padding-left:18px;font-size:14px}
+.warn{color:var(--warn);font-size:14px;margin:4px 0}.err{color:var(--acc);font-weight:500;margin:4px 0}
+.card{border:1px solid var(--line);border-radius:6px;padding:12px;margin:12px 0}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:end}
+.crime{border-top:1px dashed var(--line);padding-top:10px;margin-top:10px}
+label{display:flex;flex-direction:column;font-size:13px;color:var(--mute);gap:2px}
+input,select,textarea{font:16px system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:5px;padding:8px;min-height:44px}
+textarea{width:100%;min-height:160px;font-size:14px}
+input[type=number]{width:70px}input.w{width:140px}input.lw{width:min(260px,100%)}
+input[type=checkbox]{min-height:auto;width:22px;height:22px}
+label.ck{flex-direction:row;align-items:center;gap:6px;min-height:44px}
+button,.btn{font:500 15px system-ui,sans-serif;min-height:44px;padding:0 14px;border-radius:5px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center}
+button.p,.btn.p{background:var(--acc);border-color:var(--acc);color:#fff}button.x{border:0;color:var(--acc);padding:0 8px}
+.btn input{display:none}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+details{margin-top:8px}summary{cursor:pointer;font-size:14px;color:var(--mute);min-height:32px}
+progress{width:100%;height:10px}
+.doc{background:#fff;color:#111;border:1px solid var(--line);border-radius:6px;padding:clamp(16px,4vw,40px);font:15px/1.5 Georgia,"Times New Roman",serif}
+.doc h2,.doc h3{color:#111}.doc p{margin:6px 0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:6px 0 10px}
+th,td{border:1px solid #c9ced6;padding:5px 7px;text-align:left;vertical-align:top}th{background:#eef0f3}
+td.c{text-align:center;font-weight:600}
+.nw{white-space:nowrap}
+.note{font-size:14px;color:var(--mute)}.note li{margin:4px 0}
+@media print{nav,header,.noprint,section:not(#t-expl){display:none!important}section#t-expl{display:block!important}.doc{border:0;padding:0}body{background:#fff}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><h1>Кумулиране и групиране на наказания</h1>
+<p class="lede">Чл. 23–25 НК · най-благоприятно съчетание (ППВС № 4/1965, ТР № 3/2009 ОСНК). Данните остават само на това устройство.</p></header>
+<nav role="tablist"><button role="tab" data-t="data" aria-selected="true">Данни</button><button role="tab" data-t="res">Резултат</button><button role="tab" data-t="expl">Обяснение</button></nav>
+
+<section id="t-data">
+  <div class="card">
+    <h2 style="margin-top:0">Съдимост от снимка или текст</h2>
+    <p class="small">Снимайте свидетелството/справката за съдимост или поставете текста ѝ (напр. от електронна справка). Разпознаването става на устройството; при първо ползване изтегля езиковия модел (нужен е интернет). Резултатът винаги се проверява.</p>
+    <div class="row"><label class="btn p">Снимай / избери снимка<input type="file" id="img" accept="image/*" capture="environment" multiple></label>
+    <button id="parseBtn">Разпознай присъдите от текста</button></div>
+    <p id="ocrMsg" class="small"></p><progress id="ocrProg" value="0" max="1" hidden></progress>
+    <details id="txtBox"><summary>Текст (разпознат или поставен ръчно)</summary><textarea id="txt" placeholder="Поставете тук текста на справката за съдимост…"></textarea></details>
+    <div id="parsed"></div>
+  </div>
+  <h2>Присъди</h2>
+  <div class="row"><button class="p" id="addC">+ Присъда</button><button id="ex">Пример</button><button id="clr">Изчисти</button>
+  <button id="saveJ">Запази данните</button><label class="btn">Отвори данни<input type="file" id="openJ" accept=".json,application/json"></label></div>
+  <div id="convs"></div>
+</section>
+
+<section id="t-res" hidden>
+  <label style="margin-top:14px">Критерий за най-благоприятно съчетание<select id="mode"><option value="kind">По вид (чл. 37, ал. 1) — лишаването от свобода с предимство пред пробацията</option><option value="eq">Приравняване: 2 дни пробация = 1 ден лишаване от свобода (чл. 25, ал. 3; Р. 471/2008, I н.о.)</option></select></label>
+  <div id="total" style="margin-top:14px"></div>
+  <div class="fig"><svg id="tl" role="img" aria-label="Времева линия"></svg></div>
+  <p class="small">Лента = от извършване на деянието до влизане в сила на присъдата. Ленти, пресечени от една вертикала, могат да образуват съвкупност. Цвят = група в най-благоприятния вариант.</p>
+  <div id="best"></div><div id="chrono"></div>
+  <ul class="note">
+    <li>Сроковете се сравняват условно: 1 месец = 30 дни. Общото наказание винаги е най-тежкото по вид (лишаването от свобода поглъща пробацията — Р. 218/2010, III н.о.); критерият по-горе влияе само на избора между вариантите на групиране.</li><li>Приспадане: същият вид 1:1 (чл. 25, ал. 2); изтърпяна пробация от лишаване от свобода 2:1 (чл. 25, ал. 3); изтърпяно лишаване от свобода от обща пробация — не се зачита (Помагало 1.9, т. 2.4); чл. 59 — задържане 1:1 / 1:3 пробация, домашен арест 2:1 / 2:2 пробация.</li>
+    <li>Чл. 24 НК е по преценка на съда; показва се само горната граница (до 1/2, ≤ сбора, ≤ 20 г.; изключението до 30 г. по чл. 39, ал. 2 не е отчетено).</li>
+    <li>Условни наказания се групират с ефективни; чл. 66 спрямо общото наказание и чл. 68 изискват отделна преценка.</li>
+    <li>Не въвеждайте: наказания по чл. 78а, неизтърпяна част по чл. 70, ал. 7, изцяло помилвани или погасени по давност наказания.</li>
+  </ul>
+</section>
+
+<section id="t-expl" hidden>
+  <div class="row noprint" style="margin:14px 0"><button class="p" id="cpE">Копирай текста</button><button id="docE">Изтегли за Word</button><button id="prE">Печат / PDF</button><span id="eMsg" class="small"></span></div>
+  <div class="doc" id="doc"></div>
+</section>
+</div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const KINDS={lnr:{n:'Доживотен затвор без замяна',r:6},life:{n:'Доживотен затвор',r:5},ls:{n:'Лишаване от свобода',r:4,dur:1},prob:{n:'Пробация',r:3,dur:1},conf:{n:'Конфискация',r:2,amt:1},fine:{n:'Глоба',r:1,amt:1}};
+const COLORS=['#8a1538','#1f5fa8','#2f7d5b','#b5651d','#6b3fa0','#0e7c86','#9c7a00','#5a5f66'];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const newCrime=()=>({date:'',art:'',kind:'ls',y:0,m:0,d:0,amt:0,cond:false,ps:3,fine:0,rights:''});
+const EX=[{label:'Присъда № 15/2020 г., РС',final:'2021-01-10',served:{y:0,m:0,d:0},crimes:[{...newCrime(),date:'2020-03-01',art:'чл. 196 НК',y:3}]},
+ {label:'Присъда № 88/2021 г., РС',final:'2022-02-15',served:{y:0,m:0,d:0},crimes:[{...newCrime(),date:'2020-06-05',art:'чл. 195 НК',y:1,m:6},{...newCrime(),date:'2021-03-15',art:'чл. 343б НК',y:1}]}];
+let S;try{S=JSON.parse(localStorage.getItem('kum23app')||'null')}catch(e){}
+if(!Array.isArray(S))S=JSON.parse(JSON.stringify(EX));
+const save=()=>{try{localStorage.setItem('kum23app',JSON.stringify(S))}catch(e){}};
+const days=o=>(+o.y||0)*360+(+o.m||0)*30+(+o.d||0);
+const fmtD=n=>{if(n<=0)return '0 дни';const y=Math.floor(n/360),m=Math.floor(n%360/30),d=n%30;return [y&&y+(y===1?' година':' години'),m&&m+(m===1?' месец':' месеца'),d&&d+(d===1?' ден':' дни')].filter(Boolean).join(' и ')};
+const fd=t=>{if(t===Infinity)return 'не е влязла в сила';const x=new Date(t);return String(x.getUTCDate()).padStart(2,'0')+'.'+String(x.getUTCMonth()+1).padStart(2,'0')+'.'+x.getUTCFullYear()+' г.'};
+const pen=c=>{const k=KINDS[c.kind];return k.n+(k.dur?' за срок от '+fmtD(days(c)):k.amt?' в размер на '+(+c.amt||0).toLocaleString('bg-BG'):'')+(c.cond?', отложено по чл. 66 НК'+(c.ps?' с изпитателен срок '+c.ps+' г.':''):'')};
+const penL=c=>{const t=pen(c);return t[0].toLowerCase()+t.slice(1)};
+const lbl=ci=>S[ci].label||('Присъда '+(ci+1));
+
+/* ---------- engine ---------- */
+function items(){const it=[],errs=[];
+ S.forEach((cv,ci)=>{const f=cv.final?Date.parse(cv.final):Infinity;
+  cv.crimes.forEach((c,ki)=>{const tag='П'+(ci+1)+'/'+(ki+1);
+   if(!c.date){errs.push(tag+': липсва дата на деянието');return}
+   const d=Date.parse(c.date);if(isNaN(d)){errs.push(tag+': невалидна дата');return}
+   if(!(d<f)){errs.push(tag+': деянието не е преди влизането в сила на присъдата');return}
+   const k=KINDS[c.kind],v=k.dur?days(c):k.amt?(+c.amt||0):0;
+   if(k.dur&&v<=0){errs.push(tag+': липсва срок на наказанието');return}
+   it.push({tag,ci,ki,c,d,f,s:k.r*1e9+v+(c.cond?0:0.5)})})});
+ return {it,errs}}
+let MODE='kind';try{MODE=localStorage.getItem('kum23mode')||'kind'}catch(e){}
+const vec=x=>{const c=x.c,k=c.kind,n=days(c),ls=k=='ls'?n:0,pr=k=='prob'?n:0;return [k=='lnr'?1:0,k=='life'?1:0,MODE==='eq'?2*ls+pr:ls,k=='ls'&&!c.cond?n:0,ls,pr,k=='conf'?1:0,k=='fine'?(+c.amt||0):0,1]};
+const rep=(C,it)=>C.reduce((a,b)=>it[b].s>it[a].s?b:a,C[0]);
+const add=(a,b)=>a.map((v,i)=>v+b[i]);
+const cmp=(a,b)=>{for(let i=0;i<a.length;i++)if(a[i]!==b[i])return a[i]-b[i];return 0};
+const ZERO=[0,0,0,0,0,0,0,0,0];
+const compat=(a,b)=>a.d<b.f&&b.d<a.f;
+function solveGen(it){const memo=new Map();
+ const rec=rem=>{if(!rem.length)return{cost:ZERO,groups:[]};const key=rem.join(',');if(memo.has(key))return memo.get(key);
+  const i=rem[0],ts=new Set([Infinity]);rem.forEach(x=>ts.add(it[x].f));let best=null;const seen=new Set();
+  for(const t of ts){if(!(it[i].d<t&&it[i].f>=t))continue;const K=rem.filter(x=>x!==i&&it[x].d<t&&it[x].f>=t),m=K.length;
+   for(let b=0;b<(1<<m);b++){const C=[i];for(let j=0;j<m;j++)if(b>>j&1)C.push(K[j]);C.sort((a,b)=>a-b);const ck=C.join(',');if(seen.has(ck))continue;seen.add(ck);
+    const sub=rec(rem.filter(x=>!C.includes(x))),cost=add(vec(it[rep(C,it)]),sub.cost);if(!best||cmp(cost,best.cost)<0)best={cost,groups:[C,...sub.groups]}}}
+  memo.set(key,best);return best};
+ return rec(it.map((_,i)=>i))}
+function solve(it){if(MODE==='eq')return solveGen(it);const memo=new Map();
+ const rec=rem=>{if(!rem.length)return{cost:ZERO,groups:[]};const key=rem.join(',');if(memo.has(key))return memo.get(key);
+  const i=rem[0],ts=new Set([Infinity]);rem.forEach(x=>ts.add(it[x].f));let best=null;const seen=new Set();
+  for(const t of ts){const K=rem.filter(x=>it[x].d<t&&it[x].f>=t);if(!K.includes(i))continue;
+   for(const h of K){if(it[h].s<it[i].s)continue;const C=K.filter(x=>it[x].s<=it[h].s),ck=C.join(',');if(seen.has(ck))continue;seen.add(ck);
+    const sub=rec(rem.filter(x=>!C.includes(x))),cost=add(vec(it[rep(C,it)]),sub.cost);
+    if(!best||cmp(cost,best.cost)<0)best={cost,groups:[C,...sub.groups]}}}
+  memo.set(key,best);return best};
+ return rec(it.map((_,i)=>i))}
+function chrono(it){let rem=it.map((_,i)=>i);const groups=[];let cost=ZERO;
+ while(rem.length){const fm=Math.min(...rem.map(x=>it[x].f));const C=rem.filter(x=>it[x].d<fm);groups.push(C);cost=add(cost,vec(it[rep(C,it)]));rem=rem.filter(x=>!C.includes(x))}
+ return{cost,groups}}
+function totalText(cost){const p=[];
+ if(cost[0])p.push(cost[0]+' × доживотен затвор без замяна');if(cost[1])p.push(cost[1]+' × доживотен затвор');
+ if(cost[4])p.push('лишаване от свобода '+fmtD(cost[4])+(cost[3]<cost[4]?' (от тях ефективно '+fmtD(cost[3])+')':''));
+ if(cost[5])p.push('пробация '+fmtD(cost[5]));if(cost[7])p.push('глоба '+cost[7].toLocaleString('bg-BG'));if(cost[6])p.push('конфискация');
+ return p.join('; ')||'—'}
+function gInfo(C,it){const r=it[rep(C,it)],kinds=new Set(C.map(x=>it[x].c.kind)),o={r,notes:[],warns:[]};
+ if(C.length>1&&kinds.size===1&&r.c.kind==='ls'){const sum=C.reduce((a,x)=>a+days(it[x].c),0),cap=Math.min(Math.floor(days(r.c)*1.5),sum,7200);if(cap>days(r.c))o.cap=cap}
+ if(r.c.cond)o.warns.push('Определеното най-тежко наказание е условно — необходима е преценка дали са налице предпоставките на чл. 66 НК спрямо общото наказание.');
+ const ties=C.filter(x=>x!==rep(C,it)&&Math.floor(it[x].s)===Math.floor(r.s)&&it[x].c.cond!==r.c.cond);
+ if(ties.length)o.warns.push('Равни по вид и срок условно и ефективно наказание ('+ties.map(x=>it[x].tag).join(', ')+') — преценете кое се определя като общо.');
+ const fines=C.map(x=>+it[x].c.fine||0).filter(Boolean);if(fines.length)o.fine=Math.max(...fines);
+ o.rights=C.map(x=>it[x].c.rights).filter(Boolean);
+ const convs=[...new Set(C.map(x=>it[x].ci))],T=r.c.kind;o.ded=[];o.dedTot=0;o.split=[];o.noDed=[];
+ convs.forEach(ci=>{const sv=served(ci);if(!sv.lines.length)return;const mine=it.filter(x=>x.ci===ci);
+  if(!(mine.length===S[ci].crimes.length&&mine.every(x=>C.includes(it.indexOf(x))))){o.split.push(lbl(ci));return}
+  let v=0;const parts=[];
+  if(T==='ls'){if(sv.ls){v+=sv.ls;parts.push(fmtD(sv.ls)+' лишаване от свобода — 1:1 (чл. 25, ал. 2 НК)')}
+   if(sv.prob){const q=Math.floor(sv.prob/2);v+=q;parts.push(fmtD(sv.prob)+' пробация → '+fmtD(q)+' лишаване от свобода — 2:1 (чл. 25, ал. 3 НК)')}}
+  else if(T==='prob'){if(sv.prob){v+=sv.prob;parts.push(fmtD(sv.prob)+' пробация — 1:1 (чл. 25, ал. 2 НК)')}
+   if(sv.ls)o.noDed.push(lbl(ci)+': изтърпяното лишаване от свобода ('+fmtD(sv.ls)+') не се зачита спрямо общо наказание пробация (Помагало 1.9, т. 2.4, б. „б“), въпреки текста „и обратно“ в чл. 25, ал. 3 НК.')}
+  else o.noDed.push(lbl(ci)+': общото наказание не е лишаване от свобода или пробация — приспадане по чл. 25, ал. 2–3 не се изчислява автоматично'+(T==='life'||T==='lnr'?' (чл. 59 НК се прилага и спрямо доживотен затвор — Помагало 1.9, т. 6.4.1).':'.'));
+  if(v){o.dedTot+=v;o.ded.push({conv:lbl(ci),lines:sv.lines,parts,v})}});
+ if(o.dedTot){o.rest=Math.max(0,days(r.c)-o.dedTot);o.over=o.dedTot>days(r.c)}
+ return o}
+const convKind=ci=>{const ks=S[ci].crimes.map(c=>c.kind);return ks.includes('ls')?'ls':ks.includes('prob')?'prob':null};
+function served(ci){const cv=S[ci],o={lines:[],ls:0,prob:0},old=!!cv.old,ck=convKind(ci);
+ const ls=days(cv.served||{}),pr=days(cv.servedProb||{}),det=+cv.det||0,ha=+cv.ha||0,wk=+cv.work||0;
+ if(ls){o.ls+=ls;o.lines.push('изтърпяно лишаване от свобода '+fmtD(ls))}
+ if(wk){if(ck==='ls'){o.ls+=wk;o.lines.push('намаление на срока от положен труд '+fmtD(wk)+' (чл. 41, ал. 3 НК)')}else o.lines.push('намаление от труд не се отчита — по акта няма лишаване от свобода')}
+ if(pr){o.prob+=pr;o.lines.push('изтърпяна пробация '+fmtD(pr)+' (срокът на най-дългата изтърпяна мярка)')}
+ if(det||ha){if(ck==='ls'){const a=det,b=old?ha:Math.floor(ha/2);o.ls+=a+b;o.lines.push('зачетено по чл. 59 НК: задържане '+det+' дни → '+fmtD(a)+' (1:1)'+(ha?', домашен арест '+ha+' дни → '+fmtD(b)+(old?' (1:1, режим преди 14.04.2009 г. — ТР № 1/2010 ОСНК)':' (2:1)'):''))}
+  else if(ck==='prob'){const a=det*3,b=old?ha*2:ha;o.prob+=a+b;o.lines.push('зачетено по чл. 59 НК: задържане '+det+' дни → '+fmtD(a)+' пробация (1:3)'+(ha?', домашен арест '+ha+' дни → '+fmtD(b)+' пробация'+(old?' (1:2, режим преди 14.04.2009 г. — ТР № 1/2010 ОСНК)':' (2:2)'):''))}
+  else o.lines.push('задържане/домашен арест не се зачита автоматично — по акта няма лишаване от свобода или пробация')}
+ return o}
+function groupHTML(C,it,gi,color){const g=gInfo(C,it),r=g.r;
+ let h='<div class="grp" style="--c:'+color+'"><b>'+(C.length>1?'Съвкупност ':'Отделно изтърпяване ')+(gi+1)+'</b>: '+esc(C.map(x=>it[x].tag).join(', '))+
+  '<div>'+(C.length>1?'Общо най-тежко: ':'Наказание: ')+'<b>'+esc(pen(r.c))+'</b> <span class="small">('+esc(r.tag)+')</span></div><ul>';
+ if(g.cap)h+='<li>чл. 24 НК: увеличение до '+fmtD(g.cap)+'</li>';
+ g.warns.forEach(w=>h+='<li class="warn">'+esc(w)+'</li>');
+ if(g.fine)h+='<li>Глоба: най-тежка '+g.fine.toLocaleString('bg-BG')+' — присъединяване изцяло/отчасти (чл. 23, ал. 3)</li>';
+ if(g.rights.length)h+='<li>Присъединяват се (чл. 23, ал. 2): '+esc(g.rights.join('; '))+'</li>';
+ g.ded.forEach(d=>h+='<li>Приспада се по '+esc(d.conv)+': '+esc(d.parts.join('; '))+'</li>');
+ if(g.dedTot)h+='<li>Общо приспаднато '+fmtD(g.dedTot)+' → остатък <b>'+fmtD(g.rest)+'</b>'+(g.over?' (ограничено до размера на наказанието)':'')+'</li>';
+ g.noDed.forEach(w=>h+='<li class="warn">'+esc(w)+'</li>');
+ if(g.split.length)h+='<li class="warn">Изтърпяното по '+esc(g.split.join(', '))+' е в различни групи — приспаднете ръчно.</li>';
+ return h+'</ul></div>'}
+
+/* ---------- results ---------- */
+let R=null;
+function compute(){const {it,errs}=items();const warns=[];
+ S.forEach((cv,ci)=>{if(!cv.final)return;const f=Date.parse(cv.final);cv.crimes.forEach((c,ki)=>{if(!c.cond||!c.ps)return;const end=f+c.ps*365.25*864e5;
+  it.forEach(x=>{if(x.ci!==ci&&x.d>f&&x.d<end)warns.push(x.tag+' е извършено в изпитателния срок по П'+(ci+1)+'/'+(ki+1)+' — чл. 68 НК, не е съвкупност с него.')})})});
+ R={it,errs,warns};
+ if(!it.length||it.length>26||(MODE==='eq'&&it.length>14)){$('total').innerHTML='<p class="small">'+(it.length?(MODE==='eq'&&it.length<=26?'Режимът „приравняване 2:1“ работи до 14 престъпления — изберете „по вид“ или разделете изчислението.':'Над 26 престъпления — разделете изчислението.'):'Въведете поне едно престъпление с дата.')+'</p>'+errs.map(e=>'<p class="err">'+esc(e)+'</p>').join('');$('best').innerHTML=$('chrono').innerHTML='';drawTL([],[]);$('doc').innerHTML='<p>Няма достатъчно данни.</p>';R.best=null;return}
+ const best=solve(it),ch=chrono(it),gOf=new Map();best.groups.forEach((C,gi)=>C.forEach(x=>gOf.set(x,gi)));
+ const col=gi=>COLORS[gi%COLORS.length],same=cmp(best.cost,ch.cost)===0;Object.assign(R,{best,ch,gOf,same});
+ $('total').innerHTML='<div class="small">Най-благоприятно съчетание — общо за изтърпяване</div><div class="big">'+esc(totalText(best.cost))+'</div>'+
+  '<div class="small">'+best.groups.length+(best.groups.length===1?' група':' групи')+' · '+it.length+' престъпления · '+S.length+' присъди</div>'+
+  (same?'':'<p class="warn">Хронологичното групиране е по-неблагоприятно: '+esc(totalText(ch.cost))+'</p>')+
+  errs.map(e=>'<p class="err">'+esc(e)+'</p>').join('')+warns.map(w=>'<p class="warn">'+esc(w)+'</p>').join('');
+ $('best').innerHTML='<h2>Най-благоприятен вариант</h2>'+best.groups.map((C,gi)=>groupHTML(C,it,gi,col(gi))).join('');
+ $('chrono').innerHTML=same?'':'<h2>Хронологичен вариант (за сравнение)</h2><p><b>'+esc(totalText(ch.cost))+'</b></p>'+ch.groups.map((C,gi)=>groupHTML(C,it,gi,col(gOf.get(C[0])))).join('');
+ drawTL(it,it.map((_,i)=>col(gOf.get(i))));
+ $('doc').innerHTML=explain();
+}
+
+const svg=$('tl');let TL={it:[],cols:[]};
+function drawTL(it,cols){TL={it,cols};const W=svg.clientWidth,H=svg.clientHeight;if(!W)return;if(!it.length){svg.innerHTML='';return}
+ const order=it.map((_,i)=>i).sort((a,b)=>it[a].d-it[b].d),fin=it.map(x=>x.f).filter(isFinite);
+ let t0=Math.min(...it.map(x=>x.d)),t1=Math.max(...fin,...it.map(x=>x.d),Date.now());const pad=(t1-t0)*0.06||864e5*30;t0-=pad;t1+=pad;
+ const L=W<520?44:64,Rr=12,top=10,bot=24,rh=Math.min(30,(H-top-bot)/order.length),X=t=>L+(t-t0)/(t1-t0)*(W-L-Rr);
+ let s='';const y0=new Date(t0).getUTCFullYear(),y1=new Date(t1).getUTCFullYear(),step=Math.max(1,Math.ceil((y1-y0)/(W<520?4:8)));
+ for(let y=y0+1;y<=y1;y+=step){const x=X(Date.UTC(y,0,1));s+='<line x1="'+x+'" x2="'+x+'" y1="'+top+'" y2="'+(H-bot)+'" stroke="currentColor" opacity=".12"/><text x="'+x+'" y="'+(H-7)+'" font-size="12" text-anchor="middle" fill="currentColor" opacity=".7">'+y+'</text>'}
+ order.forEach((i,r)=>{const x=it[i],y=top+r*rh+rh/2,a=X(x.d),b=x.f===Infinity?W-Rr:X(x.f);
+  s+='<text x="'+(L-6)+'" y="'+(y+4)+'" font-size="12" text-anchor="end" fill="currentColor">'+esc(x.tag)+'</text><line x1="'+a+'" x2="'+b+'" y1="'+y+'" y2="'+y+'" stroke="'+cols[i]+'" stroke-width="'+Math.max(4,rh*0.35)+'" stroke-linecap="round" opacity=".85"'+(x.f===Infinity?' stroke-dasharray="6 4"':'')+'/><circle cx="'+a+'" cy="'+y+'" r="4.5" fill="'+cols[i]+'"/>'+(x.f===Infinity?'':'<rect x="'+(b-1.5)+'" y="'+(y-rh*0.35)+'" width="3" height="'+(rh*0.7)+'" fill="currentColor"/>')});
+ svg.style.color=getComputedStyle(document.body).color;svg.innerHTML=s}
+const ro=new ResizeObserver(()=>drawTL(TL.it,TL.cols));ro.observe(svg);
+
+/* ---------- written explanation ---------- */
+function explain(){const {it,best,ch,same,warns}=R;const today=new Date();
+ const T=x=>esc(x.tag);
+ let h='<h2 style="margin-top:0">Обяснение за определяне на общо наказание по чл. 25 вр. чл. 23 НК</h2><p class="small" style="color:#555">Изготвено на '+fd(Date.UTC(today.getFullYear(),today.getMonth(),today.getDate()))+' с помощен инструмент. Подлежи на проверка.</p>';
+ h+='<h3>1. Данни за осъжданията</h3><div class="scroll"><table><thead><tr><th>Означ.</th><th>Акт</th><th>Влязъл в сила</th><th>Престъпление</th><th>Извършено на</th><th>Наказание</th></tr></thead><tbody>'+
+  it.slice().sort((a,b)=>a.ci-b.ci||a.ki-b.ki).map(x=>'<tr><td>'+T(x)+'</td><td>'+esc(lbl(x.ci))+'</td><td class="nw">'+fd(x.f)+'</td><td>'+esc(x.c.art||'—')+'</td><td class="nw">'+fd(x.d)+'</td><td>'+esc(pen(x.c))+(x.c.fine?'; глоба '+(+x.c.fine).toLocaleString('bg-BG'):'')+(x.c.rights?'; '+esc(x.c.rights):'')+'</td></tr>').join('')+'</tbody></table></div>';
+ const ev=[];it.forEach(x=>ev.push({t:x.d,o:1,s:'Извършено '+x.tag+(x.c.art?' ('+x.c.art+')':'')}));
+ S.forEach((cv,ci)=>{if(cv.final&&it.some(x=>x.ci===ci))ev.push({t:Date.parse(cv.final),o:0,s:'Влиза в сила '+lbl(ci)+' (П'+(ci+1)+')'})});
+ ev.sort((a,b)=>a.t-b.t||a.o-b.o);
+ h+='<h3>2. Темпорална таблица</h3><p>Деянията и моментите на влизане в сила на присъдите в хронологичен ред. Влизането в сила на присъда е границата, след която новоизвършено деяние е в отношение на рецидив, а не на съвкупност с осъденото по нея.</p><div class="scroll"><table><thead><tr><th>Дата</th><th>Събитие</th></tr></thead><tbody>'+
+  ev.map(e=>'<tr><td class="nw">'+fd(e.t)+'</td><td>'+(e.o?'':'<b>')+esc(e.s)+(e.o?'':'</b>')+'</td></tr>').join('')+'</tbody></table></div>';
+ h+='<h3>3. Съотношение между деянията</h3><p>„С“ — деянията са извършени, преди за което и да е от тях да има влязла в сила присъда (съвкупност по чл. 23, ал. 1 НК); „Р“ — едното е извършено след влизане в сила на присъдата за другото.</p><div class="scroll"><table><thead><tr><th></th>'+it.map(x=>'<th>'+T(x)+'</th>').join('')+'</tr></thead><tbody>'+
+  it.map((a,i)=>'<tr><th>'+T(a)+'</th>'+it.map((b,j)=>'<td class="c">'+(i===j?'—':compat(a,b)?'С':'Р')+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+ h+='<h3>4. Групиране</h3>';
+ best.groups.forEach((C,gi)=>{const g=gInfo(C,it),xs=C.map(x=>it[x]);
+  if(C.length>1){const md=Math.max(...xs.map(x=>x.d)),mf=Math.min(...xs.map(x=>x.f)),late=xs.find(x=>x.d===md),early=xs.find(x=>x.f===mf);
+   h+='<p><b>Група '+(gi+1)+'.</b> Деянията '+esc(C.map(x=>it[x].tag).join(', '))+' са в съвкупност: най-късното от тях ('+T(late)+') е извършено на '+fd(md)+', преди най-ранното влизане в сила на присъда за което и да е от тях ('+esc(lbl(early.ci))+' — '+fd(mf)+'). Най-тежкото от наложените наказания е '+esc(penL(g.r.c))+' по '+T(g.r)+', което се определя като общо.';
+   if(g.cap)h+=' Наказанията са от един вид, поради което е възможно увеличение по чл. 24 НК до '+fmtD(g.cap)+'.';
+   h+='</p>'}
+  else{const x=xs[0],alt=it.filter((y,j)=>j!==C[0]&&compat(x,y));
+   h+='<p><b>Група '+(gi+1)+'.</b> Наказанието за '+T(x)+' ('+esc(penL(x.c))+') се изтърпява отделно. '+(alt.length?'Деянието е в съвкупност и с '+esc(alt.map(y=>y.tag).join(', '))+', но включването му в съвкупност с тях води до по-неблагоприятен за осъдения общ резултат.':'Деянието не е в съвкупност с нито едно от останалите.')+'</p>'}
+  if(g.fine)h+='<p>Към общото наказание може да се присъедини изцяло или отчасти глоба в размер на '+g.fine.toLocaleString('bg-BG')+' (чл. 23, ал. 3 НК).</p>';
+  if(g.rights.length)h+='<p>Присъединяват се (чл. 23, ал. 2 НК): '+esc(g.rights.join('; '))+'.</p>';
+  g.ded.forEach(d=>h+='<p>По '+esc(d.conv)+' са налице: '+esc(d.lines.join('; '))+'. Те съставляват изтърпяно наказание (Помагало 1.9, т. 2.4) и от общото наказание се приспадат: '+esc(d.parts.join('; '))+'.</p>');
+  if(g.dedTot)h+='<p>Общо приспаднато: '+fmtD(g.dedTot)+'; остатък за изтърпяване по групата: <b>'+fmtD(g.rest)+'</b>.'+(g.over?' Приспадането е ограничено до размера на наказанието — извън него няма от какво да се приспада.':'')+'</p>';
+  g.noDed.forEach(w=>h+='<p><i>'+esc(w)+'</i></p>');
+  g.warns.concat(g.split.length?['Изтърпяното по '+g.split.join(', ')+' е разпределено в различни групи — приспадането се определя ръчно.']:[]).forEach(w=>h+='<p><i>'+esc(w)+'</i></p>')});
+ h+='<h3>5. Сравнение на вариантите</h3><p>Критерий: '+(MODE==='eq'?'общият срок, като пробацията се приравнява към лишаване от свобода в съотношение 2:1 (по аргумент от чл. 25, ал. 3 НК; Р. № 471/2008 г., I н.о.)':'видът на наказанието по чл. 37, ал. 1 НК — с предимство е вариантът с по-малко лишаване от свобода, след това с по-малко ефективно лишаване от свобода и с по-малко пробация')+'. Изтърпяното се приспада след избора на вариант.</p><div class="scroll"><table><thead><tr><th>Вариант</th><th>Групи</th><th>Общо за изтърпяване</th></tr></thead><tbody><tr><td>Най-благоприятен</td><td>'+best.groups.map(C=>'{'+C.map(x=>it[x].tag).join(', ')+'}').join(' + ')+'</td><td><b>'+esc(totalText(best.cost))+'</b></td></tr>'+
+  (same?'':'<tr><td>Хронологичен</td><td>'+ch.groups.map(C=>'{'+C.map(x=>it[x].tag).join(', ')+'}').join(' + ')+'</td><td>'+esc(totalText(ch.cost))+'</td></tr>')+'</tbody></table></div>'+
+  (same?'<p>Хронологичното групиране съвпада с най-благоприятното съчетание.</p>':'<p>Съгласно принципа за най-благоприятното за осъдения съчетание (т. 9 от ППВС № 4/1965 г., ТР № 3/2009 г. на ОСНК на ВКС) следва да се възприеме първият вариант.</p>');
+ if(warns.length)h+='<h3>Бележки</h3>'+warns.map(w=>'<p><i>'+esc(w)+'</i></p>').join('');
+ h+='<h3>6. Извод</h3><p>При най-благоприятното съчетание осъденият следва да изтърпи: <b>'+esc(totalText(best.cost))+'</b>'+(best.groups.length>1?', като наказанията по отделните групи се изтърпяват поотделно':'')+'.</p>';
+ const gi2=best.groups.map(C=>gInfo(C,it));if(gi2.some(g=>g.dedTot)){let rl=0,rp=0;gi2.forEach(g=>{const n=g.dedTot?g.rest:days(g.r.c);if(g.r.c.kind==='ls')rl+=n;if(g.r.c.kind==='prob')rp+=n});
+  h+='<p>След приспадане на изтърпяното остават за изтърпяване: '+[rl&&'лишаване от свобода '+fmtD(rl),rp&&'пробация '+fmtD(rp)].filter(Boolean).join('; ')+(rl||rp?'':'нищо')+'. Точният остатък се определя от органа по изпълнението.</p>'}
+ return h}
+
+/* ---------- editor ---------- */
+function crimeHTML(c,ci,ki){const k=KINDS[c.kind],p='data-c="'+ci+'" data-k="'+ki+'"';
+ return '<div class="crime"><div class="row"><b>П'+(ci+1)+'/'+(ki+1)+'</b>'+
+ '<label>Дата на деянието<input type="date" '+p+' data-f="date" value="'+esc(c.date)+'"></label>'+
+ '<label>Престъпление<input class="w" type="text" '+p+' data-f="art" value="'+esc(c.art)+'" placeholder="чл. 195 НК"></label>'+
+ '<label>Наказание<select '+p+' data-f="kind">'+Object.entries(KINDS).map(([v,o])=>'<option value="'+v+'"'+(v===c.kind?' selected':'')+'>'+o.n+'</option>').join('')+'</select></label>'+
+ (k.dur?['y','m','d'].map((f,i)=>'<label>'+['години','месеци','дни'][i]+'<input type="number" min="0" inputmode="numeric" '+p+' data-f="'+f+'" value="'+(+c[f]||0)+'"></label>').join(''):'')+
+ (k.amt?'<label>Размер<input class="w" type="number" min="0" '+p+' data-f="amt" value="'+(+c.amt||0)+'"></label>':'')+
+ (c.kind==='ls'?'<label class="ck"><input type="checkbox" '+p+' data-f="cond"'+(c.cond?' checked':'')+'>условно</label>'+(c.cond?'<label>Изпит. срок, г.<input type="number" min="0" '+p+' data-f="ps" value="'+(+c.ps||0)+'"></label>':''):'')+
+ '<button class="x" data-del-crime="'+ci+','+ki+'">Премахни</button></div>'+
+ '<details'+(c.fine||c.rights?' open':'')+'><summary>Кумулативна глоба / лишаване от права</summary><div class="row">'+
+ '<label>Глоба<input class="w" type="number" min="0" '+p+' data-f="fine" value="'+(+c.fine||0)+'"></label>'+
+ '<label>Лишаване от права<input class="lw" type="text" '+p+' data-f="rights" value="'+esc(c.rights)+'" placeholder="право да управлява МПС за 2 г."></label></div></details></div>'}
+const durIn=(cv,ci,key)=>['y','m','d'].map((f,i)=>'<label>'+['години','месеци','дни'][i]+'<input type="number" min="0" inputmode="numeric" data-c="'+ci+'" data-sv="'+key+'.'+f+'" value="'+(+(cv[key]||{})[f]||0)+'"></label>').join('');
+const numIn=(cv,ci,key,l)=>'<label>'+l+'<input type="number" min="0" inputmode="numeric" data-c="'+ci+'" data-sv="'+key+'" value="'+(+cv[key]||0)+'"></label>';
+const hasSrv=cv=>days(cv.served||{})||days(cv.servedProb||{})||cv.det||cv.ha||cv.work;
+const servedHTML=(cv,ci)=>'<details'+(hasSrv(cv)?' open':'')+'><summary>Изтърпяно и зачетено по акта (чл. 25, ал. 2–3; чл. 41, ал. 3; чл. 59 НК)</summary>'+
+ '<p class="small" style="margin:6px 0 2px">Изтърпяно лишаване от свобода</p><div class="row">'+durIn(cv,ci,'served')+'</div>'+
+ '<p class="small" style="margin:10px 0 2px">Изтърпяна пробация — срокът на най-дългата изтърпяна мярка</p><div class="row">'+durIn(cv,ci,'servedProb')+'</div>'+
+ '<div class="row" style="margin-top:10px">'+numIn(cv,ci,'work','Намаление от труд, дни (чл. 41, ал. 3)')+numIn(cv,ci,'det','Задържане, дни (чл. 59)')+numIn(cv,ci,'ha','Домашен арест, дни (чл. 59)')+
+ '<label class="ck"><input type="checkbox" data-c="'+ci+'" data-sv="old"'+(cv.old?' checked':'')+'>домашният арест е по производство, висящо към 14.04.2009 г.</label></div>'+
+ '<p class="small">Задържането и домашният арест се въвеждат в дни, когато са зачетени по чл. 59 НК към наказанието по този акт — тогава се превръщат в изтърпяно наказание от неговия вид (Помагало 1.9, т. 2.4). Намалението от труд — дните, с които срокът е съкратен, по справка от затвора.</p></details>';
+function render(){$('convs').innerHTML=S.map((cv,ci)=>'<div class="card"><div class="row">'+
+ '<label>Акт (№, съд)<input class="lw" type="text" data-c="'+ci+'" data-f="label" value="'+esc(cv.label)+'"></label>'+
+ '<label>Влязъл в сила<input type="date" data-c="'+ci+'" data-f="final" value="'+esc(cv.final)+'"></label>'+
+ '<button class="x" data-del-conv="'+ci+'">Премахни акта</button></div>'+
+ servedHTML(cv,ci)+
+ cv.crimes.map((c,ki)=>crimeHTML(c,ci,ki)).join('')+'<div class="row" style="margin-top:10px"><button data-add-crime="'+ci+'">+ Престъпление</button></div></div>').join('')||'<p class="small">Няма въведени присъди.</p>';
+ compute();save()}
+const root=$('convs');
+root.addEventListener('input',e=>{const t=e.target,ci=t.dataset.c;if(ci===undefined)return;const cv=S[ci];
+ if(t.dataset.sv){const [a,b]=t.dataset.sv.split('.');if(b){cv[a]=cv[a]||{};cv[a][b]=+t.value||0}else cv[a]=t.type==='checkbox'?t.checked:(+t.value||0)}
+ else if(t.dataset.k!==undefined){const c=cv.crimes[t.dataset.k],f=t.dataset.f;c[f]=t.type==='checkbox'?t.checked:t.type==='number'?(+t.value||0):t.value;if(f==='kind'||f==='cond'){if(f==='kind'&&c.kind!=='ls')c.cond=false;render();return}}
+ else cv[t.dataset.f]=t.value;compute();save()});
+root.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+ if(t.dataset.addCrime!==undefined){S[t.dataset.addCrime].crimes.push(newCrime());render()}
+ if(t.dataset.delCrime){const [a,b]=t.dataset.delCrime.split(',');S[a].crimes.splice(b,1);render()}
+ if(t.dataset.delConv!==undefined){S.splice(t.dataset.delConv,1);render()}});
+$('addC').onclick=()=>{S.push({label:'',final:'',served:{y:0,m:0,d:0},crimes:[newCrime()]});render()};
+$('ex').onclick=()=>{S=JSON.parse(JSON.stringify(EX));render()};
+let armed=false;$('clr').onclick=()=>{if(!armed){armed=true;$('clr').textContent='Потвърди изчистване';setTimeout(()=>{armed=false;$('clr').textContent='Изчисти'},3000);return}armed=false;$('clr').textContent='Изчисти';S=[];render()};
+const dl=(name,blob)=>{try{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);return true}catch(e){return false}};
+$('saveJ').onclick=()=>dl('kumulacia-danni.json',new Blob([JSON.stringify({version:2,mode:MODE,data:S},null,1)],{type:'application/json'}));
+$('openJ').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(Array.isArray(d)){S=d;render()}else if(d&&Array.isArray(d.data)){S=d.data;if(d.mode)setMode(d.mode);render()}}catch(err){$('ocrMsg').textContent='Файлът не може да бъде прочетен.'}e.target.value=''};
+
+/* ---------- tabs ---------- */
+document.querySelector('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ document.querySelectorAll('nav button').forEach(x=>x.setAttribute('aria-selected',x===b));
+ ['data','res','expl'].forEach(t=>$('t-'+t).hidden=t!==b.dataset.t);if(b.dataset.t==='res')drawTL(TL.it,TL.cols)});
+
+/* ---------- export explanation ---------- */
+$('cpE').onclick=async()=>{try{await navigator.clipboard.writeText($('doc').innerText);$('eMsg').textContent='Копирано.'}catch(e){$('eMsg').textContent='Копирането не е разрешено.'}};
+$('docE').onclick=()=>{const css='body{font:12pt "Times New Roman",serif}table{border-collapse:collapse}th,td{border:1px solid #888;padding:3pt 5pt;font-size:10.5pt}th{background:#eee}';
+ const ok=dl('obyasnenie-chl25-NK.doc',new Blob(['﻿<html><head><meta charset="utf-8"><style>'+css+'</style></head><body>'+$('doc').innerHTML+'</body></html>'],{type:'application/msword'}));
+ $('eMsg').textContent=ok?'':'Изтеглянето не е разрешено тук.'};
+$('prE').onclick=()=>{try{window.print()}catch(e){$('eMsg').textContent='Печатът не е разрешен тук.'}};
+
+/* ---------- recognition ---------- */
+const DATE=/(\d{1,2})\s*[.\/-]\s*(\d{1,2})\s*[.\/-]\s*(\d{4})/;
+const iso=m=>m[3]+'-'+m[2].padStart(2,'0')+'-'+m[1].padStart(2,'0');
+function parseDur(s){const o={y:0,m:0,d:0};const re=/(\d+)\s*(?:\([^)]*\)\s*)?(годин[а-я]*|г\.|месец[а-я]*|мес\.|м\.|дни|ден|д\.)/gi;let m,n=0;
+ while((m=re.exec(s))&&n<3){const u=m[2].toLowerCase();if(u.startsWith('г'))o.y=+m[1];else if(u.startsWith('м'))o.m=+m[1];else o.d=+m[1];n++}return o}
+function parseRecord(text){const t=text.replace(/\r/g,'').replace(/[ \t]+/g,' ');
+ const parts=t.split(/(?=(?:Присъда|Споразумение|Определение|Решение)\s*(?:№|N|No))/i).filter(p=>/^(Присъда|Споразумение|Определение|Решение)/i.test(p));
+ return parts.map(p=>{const lab=(p.match(/^(?:Присъда|Споразумение|Определение|Решение)\s*(?:№|N|No)\.?\s*[^\n,;]*/i)||[''])[0].trim().slice(0,90);
+  const fm=p.match(new RegExp('влязл[а-я]*\\s+в\\s+(?:законна\\s+)?сила\\s*(?:на|от)?\\s*'+DATE.source,'i'));
+  const crimes=[];const seg=p.split(/(?=извършен[а-я]*\s)/i).slice(1);
+  seg.forEach(sg=>{const c=newCrime();let dm=sg.match(new RegExp('периода\\s+от\\s*'+DATE.source+'[^\\d]{1,12}'+DATE.source,'i'));
+   if(dm)c.date=dm[6]+'-'+dm[5].padStart(2,'0')+'-'+dm[4].padStart(2,'0');else{dm=sg.slice(0,120).match(DATE);if(dm)c.date=iso(dm)}
+   crimes.push(c)});
+  const arts=[...p.matchAll(/по\s+чл\.\s*(\d+[а-я]?(?:,?\s*(?:ал|т|пр|изр)\.\s*\d+[а-я]?)*)/gi)].map(m=>'чл. '+m[1].trim()+' НК');
+  const pens=[];const pre=/(лишаване\s+от\s+свобода|пробация|глоба)([^;]{0,160})/gi;let m;
+  while((m=pre.exec(p))){const w=m[1].toLowerCase(),rest=m[2];
+   if(w.startsWith('лиш'))pens.push({kind:'ls',...parseDur(rest.slice(0,90)),cond:/чл\.?\s*66|отлага/i.test(rest),ps:+((rest.match(/изпитателен\s+срок\s*(?:от\s*)?(\d+)/i)||[])[1]||0)});
+   else if(w==='пробация')pens.push({kind:'prob',...parseDur(rest.slice(0,90))});
+   else{const a=rest.match(/размер\s*(?:на\s*)?([\d\s]{1,9}\d)/i);pens.push({kind:'fine',amt:a?+a[1].replace(/\s/g,''):0})}}
+  if(!crimes.length)crimes.push(newCrime());
+  const main=pens.filter(x=>x.kind!=='fine'),fines=pens.filter(x=>x.kind==='fine');
+  crimes.forEach((c,i)=>{const pn=main[i]||main[main.length-1];if(pn)Object.assign(c,pn);else if(fines[i]){c.kind='fine';c.amt=fines[i].amt}
+   if(main.length&&fines[i])c.fine=fines[i].amt;if(arts[i])c.art=arts[i];if(!c.ps)c.ps=c.cond?3:0});
+  return {label:lab,final:fm?iso([0,fm[1],fm[2],fm[3]]):'',served:{y:0,m:0,d:0},crimes,check:main.length!==crimes.length||!fm}})}
+let parsed=[];
+function showParsed(){$('parsed').innerHTML=parsed.length?'<h3>Разпознати актове — проверете</h3>'+parsed.map(cv=>'<div class="grp" style="--c:#888"><b>'+esc(cv.label||'Акт')+'</b> · в сила: '+esc(cv.final||'?')+(cv.check?' <span class="warn">— непълно, проверете</span>':'')+'<ul>'+cv.crimes.map(c=>'<li>'+esc(c.date||'без дата')+' · '+esc(c.art||'')+' · '+esc(pen(c))+'</li>').join('')+'</ul></div>').join('')+
+ '<div class="row"><button class="p" id="useP">Добави към данните</button><button id="repP">Замени данните</button><button id="noP">Откажи</button></div>':'<p class="warn">Не са открити присъди в текста. Въведете ги ръчно или поправете текста.</p>'}
+$('parsed').addEventListener('click',e=>{const id=e.target.id;if(!id)return;const clean=parsed.map(({check,...r})=>r);
+ if(id==='useP')S=S.concat(clean);if(id==='repP')S=clean;parsed=[];$('parsed').innerHTML='';if(id!=='noP')render()});
+$('parseBtn').onclick=()=>{parsed=parseRecord($('txt').value);showParsed();$('txtBox').open=true};
+let tessP=null;
+const loadTess=()=>tessP||(tessP=new Promise((ok,no)=>{if(window.Tesseract)return ok();const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';s.onload=ok;s.onerror=()=>{tessP=null;no()};document.head.appendChild(s)}));
+$('img').onchange=async e=>{const files=[...e.target.files];if(!files.length)return;const msg=$('ocrMsg'),pr=$('ocrProg');
+ try{msg.textContent='Зареждане на разпознаването…';await loadTess();pr.hidden=false;let all='';
+  for(let i=0;i<files.length;i++){msg.textContent='Разпознаване на снимка '+(i+1)+' от '+files.length+'…';
+   const r=await Tesseract.recognize(files[i],'bul+eng',{logger:m=>{if(m.status==='recognizing text')pr.value=m.progress}});all+=r.data.text+'\n'}
+  $('txt').value=($('txt').value?$('txt').value+'\n':'')+all;$('txtBox').open=true;pr.hidden=true;msg.textContent='Готово. Проверете текста и натиснете „Разпознай присъдите“.';parsed=parseRecord(all);showParsed()}
+ catch(err){pr.hidden=true;msg.textContent='Разпознаването не е достъпно (няма интернет или средата го блокира). Поставете текста ръчно или въведете данните.'}
+ e.target.value=''};
+
+function setMode(m){MODE=m==='eq'?'eq':'kind';$('mode').value=MODE;try{localStorage.setItem('kum23mode',MODE)}catch(e){}}
+$('mode').value=MODE;$('mode').onchange=e=>{setMode(e.target.value);compute()};
+render();
+}
+</script>
+<script>if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});</script>
+<script>if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});</script>
+</body>
+</html>
